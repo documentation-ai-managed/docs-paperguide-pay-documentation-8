@@ -1,0 +1,127 @@
+---
+title: Core Features
+description: Explore the main capabilities of Paperguide-pay for managing and organizing your project documentation.
+---
+
+## Overview
+
+Paperguide-pay provides powerful tools to create, collaborate on, and share your project documentation. You streamline workflows with intuitive editing, version tracking, smart search, and flexible exports. These features help teams maintain up-to-date docs without complexity.
+
+<Columns cols={2}>
+  <Card title="Creation & Editing" icon="edit-3" href="#document-creation">
+    Build rich documents with real-time editing and Markdown support.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="#version-control">
+    Track changes and collaborate seamlessly with your team.
+  </Card>
+  <Card title="Search & Organization" icon="search" href="#search-organization">
+    Find content quickly and keep docs structured.
+  </Card>
+  <Card title="Export & Sharing" icon="share-2" href="#export-sharing">
+    Publish and distribute docs in multiple formats.
+  </Card>
+</Columns>
+
+## Document Creation and Editing
+
+Create new documents instantly from the dashboard. You support Markdown, rich text, and embedded components for interactive docs.
+
+<Steps>
+  <Step title="Start a New Document" icon="plus">
+    Click the `+ New Doc` button. Choose a template or blank page.
+  </Step>
+  <Step title="Edit with Real-Time Preview" icon="edit">
+    Type in Markdown or use the WYSIWYG editor. Preview changes live.
+  </Step>
+  <Step title="Add Components" icon="layers">
+    Insert tables, code blocks, or diagrams using slash commands like `/table`.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Use `{frontmatter}` for page metadata to improve SEO and navigation.
+</Callout>
+
+## Version Control and Collaboration
+
+Paperguide-pay tracks every change automatically. You invite team members for real-time edits and reviews.
+
+<Tabs>
+  <Tab title="Branching" icon="git-branch">
+    Create branches for features:
+    
+````markdown
+```bash
+git checkout -b feature/docs-update
+# Make changes
+git commit -m "Add API section"
+git push origin feature/docs-update
+```
+````
+  </Tab>
+  <Tab title="Merge Requests" icon="git-merge">
+    Review changes before merging:
+    
+    1. Assign reviewers.
+    2. Resolve comments.
+    3. Merge with one click.
+  </Tab>
+</Tabs>
+
+<Expandable title="Advanced Permissions" default-open="false">
+  Set role-based access: Viewer, Editor, Admin. Use `{teamId}` in invites for secure sharing.
+</Expandable>
+
+## Search and Organization
+
+Organize docs with folders, tags, and global search. You find content across projects in `<1s`.
+
+| Feature | Description | Use Case |
+|---------|-------------|----------|
+| Full-Text Search | Indexes titles, content, tags | Quick lookups |
+| Folders & Tags | Nested structure with labels | Project grouping |
+| Filters | By date, author, type | Refined results |
+
+<Callout kind="info">
+  Tag docs with `["api", "guide"]` for better discoverability.
+</Callout>
+
+```mermaid
+graph TD
+    A[Search Bar] --> B[Index All Docs]
+    B --> C[Filter by Tag/Folder]
+    C --> D[Results]
+```
+
+## Export and Sharing
+
+Export docs to PDF, HTML, or Markdown. Share via public links or embeds.
+
+<CodeGroup tabs="Markdown,HTML,PDF">
+  ```markdown
+  # My Doc
+  Content here.
+  ```
+  ```html
+  <html>
+    <body>
+      <h1>My Doc</h1>
+      <p>Content here.</p>
+    </body>
+  </html>
+  ```
+</CodeGroup>
+
+Generate shareable links with expiration or password protection. Embed in sites using `<iframe src="https://docs.paperguide-pay.com/embed/doc-id">`.
+
+<Columns cols={3}>
+  <Card title="Quickstart" icon="zap" href="/quickstart">
+    Set up in minutes.
+  </Card>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Secure your docs.
+  </Card>
+  <Card title="Changelog" icon="git-commit" href="/changelog">
+    What's new.
+  </Card>
+</Columns>

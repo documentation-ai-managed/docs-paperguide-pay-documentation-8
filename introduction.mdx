@@ -1,0 +1,113 @@
+---
+title: Introduction to Paperguide-pay
+description: Get an overview of Paperguide-pay, a documentation management platform designed to help you organize and maintain your project documentation efficiently.
+---
+
+## Overview
+
+Paperguide-pay is a powerful documentation management platform that helps you create, organize, and maintain comprehensive documentation for your projects. You can build structured knowledge bases, collaborate with teams, and ensure your docs stay up-to-date with version control and real-time editing features.
+
+Designed for developers, product managers, and technical writers, Paperguide-pay streamlines the documentation process. Replace scattered Markdown files and wikis with a centralized, searchable hub. Integrate it seamlessly into your workflow to reduce onboarding time for new team members and improve project efficiency.
+
+<Callout kind="info">
+  Paperguide-pay supports MDX for rich, interactive documentation with components like tabs, cards, and steps.
+</Callout>
+
+## Key Features
+
+Paperguide-pay offers essential tools to supercharge your documentation efforts.
+
+<Columns cols={3}>
+  <Card title="Rich Editing" icon="edit-3" href="#editing">
+    Use MDX syntax for interactive components, code blocks, and diagrams directly in your docs.
+  </Card>
+  <Card title="Collaboration" icon="users" href="#collaboration">
+    Real-time editing, comments, and version history keep your team aligned.
+  </Card>
+  <Card title="Search & Navigation" icon="search" href="#search">
+    Full-text search and automatic table of contents make finding content effortless.
+  </Card>
+</Columns>
+
+<Columns cols={2}>
+  <Card title="Custom Branding" icon="palette" href="#branding">
+    Apply your brand colors like `{ #3B82F6 }` and logos across all pages.
+  </Card>
+  <Card title="Integrations" icon="plug" href="#integrations">
+    Embed code examples, API docs, and connect with GitHub for seamless updates.
+  </Card>
+</Columns>
+
+## Quick Start
+
+Get up and running with Paperguide-pay in minutes.
+
+<Steps>
+  <Step title="Sign Up" icon="user-plus">
+    Create your account at `https://dashboard.example.com/signup`.
+  </Step>
+  <Step title="Create Workspace" icon="folder-plus">
+    Set up a new documentation space for your project.
+  </Step>
+  <Step title="Add First Page" icon="plus">
+    Write your `introduction.mdx` using the built-in editor.
+  </Step>
+  <Step title="Publish" icon="globe">
+    Deploy your docs with one click and share the live URL.
+  </Step>
+</Steps>
+
+For a code-based setup, use the CLI:
+
+<CodeGroup tabs="npm,yarn">
+  ```bash
+  npm create paperguide@latest my-docs
+  cd my-docs
+  npm run dev
+  ```
+  ```bash
+  yarn create paperguide my-docs
+  cd my-docs
+  yarn dev
+  ```
+</CodeGroup>
+
+## Quick Navigation
+
+Jump to the sections you need most.
+
+<Columns cols={2}>
+  <Card title="Quickstart" icon="zap" href="/quickstart">
+    Set up your first documentation site.
+  </Card>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Secure your docs with API keys and tokens.
+  </Card>
+  <Card title="Configuration" icon="settings" href="/configuration">
+    Customize themes and integrations.
+  </Card>
+  <Card title="Changelog" icon="git-branch" href="/changelog">
+    Track the latest updates and features.
+  </Card>
+</Columns>
+
+## Brand Guidelines
+
+Maintain consistency with Paperguide-pay's primary brand color `{ #3B82F6 }`. Use it for buttons, links, and accents.
+
+<Expandable title="Advanced Branding" default-open="false">
+  Customize your theme:
+
+  ```json
+  {
+    "primaryColor": "{ #3B82F6 }",
+    "logo": "https://your-logo.com/paperguide-pay.svg"
+  }
+  ```
+
+  Apply via the dashboard settings panel.
+</Expandable>
+
+<Callout kind="tip">
+  Explore the <a href="/quickstart">Quickstart guide</a> next to build your first doc page.
+</Callout>

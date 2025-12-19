@@ -1,0 +1,167 @@
+---
+title: Integrations and Extensions
+description: Connect Paperguide-pay with third-party tools to enhance your documentation workflow.
+---
+
+## Overview
+
+Paperguide-pay supports seamless integrations with popular third-party services. You extend your documentation capabilities by connecting to automation tools, notification services, and custom APIs. This guide covers supported integrations, webhook setup, content embedding, and API extensions.
+
+<Callout kind="info">
+  Review your Paperguide-pay plan limits before enabling integrations. Enterprise plans unlock unlimited webhooks and custom API access.
+</Callout>
+
+## Supported Integrations
+
+Connect Paperguide-pay to these services for enhanced workflows.
+
+<Columns cols={3}>
+  <Card title="Slack" icon="message-circle" href="https://slack.com" target="_blank">
+    Receive real-time notifications for document updates and approvals.
+  </Card>
+  <Card title="GitHub" icon="github" href="https://github.com" target="_blank">
+    Sync documentation changes with repository commits and pull requests.
+  </Card>
+  <Card title="Zapier" icon="zap" href="https://zapier.com" target="_blank">
+    Build no-code automations with 5000+ apps.
+  </Card>
+</Columns>
+
+## Setting Up Webhooks
+
+Webhooks notify external services about events like document publishes or user logins. Follow these steps to configure them.
+
+<Steps>
+  <Step title="Navigate to Settings" icon="settings">
+    Go to your Paperguide-pay dashboard at `https://dashboard.example.com/settings/webhooks`.
+  </Step>
+  <Step title="Add Webhook" icon="plus">
+    Click "New Webhook" and enter your endpoint URL, such as `https://your-webhook-url.com/paperguide-pay`.
+  </Step>
+  <Step title="Select Events" icon="bell">
+    Choose events like `document.published` or `user.login`.
+  </Step>
+  <Step title="Test and Save" icon="check-circle">
+    Send a test payload and save the configuration.
+  </Step>
+</Steps>
+
+Example webhook payload for a document publish event:
+
+<CodeGroup tabs="JSON,JavaScript">
+  ```json
+  {
+    "event": "document.published",
+    "document_id": "doc_123abc",
+    "url": "https://docs.example.com/doc_123abc",
+    "timestamp": "2024-10-15T10:30:00Z"
+  }
+  ```
+  ```javascript
+  // Node.js handler example
+  app.post('/paperguide-pay', (req, res) => {
+    const { event, document_id, url } = req.body;
+    if (event === 'document.published') {
+      console.log(`New doc: ${url}`);
+    }
+    res.status(200).send('OK');
+  });
+  ```
+</CodeGroup>
+
+```mermaid
+sequenceDiagram
+    Paperguide-pay->>+Webhook Endpoint: POST /webhook (document.published)
+    Webhook Endpoint->>Slack: Notify team
+    Webhook Endpoint-->>-Paperguide-pay: 200 OK
+```
+
+## Embedding External Content
+
+Embed videos, forms, or iframes directly into your Paperguide-pay documents.
+
+<Tabs>
+  <Tab title="YouTube Video" icon="video">
+    Use the embed code from YouTube.
+
+    ```
+    <Video
+      src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+      title="Tutorial Video"
+      width="560"
+      height="315"
+    />
+    ```
+
+    Replace the `src` with your video ID.
+  </Tab>
+  <Tab title="Google Form" icon="file-text">
+    Embed forms for feedback.
+
+    ```
+    <Iframe
+      src="https://docs.google.com/forms/d/e/YOUR_FORM_ID/viewform"
+      title="Feedback Form"
+      width="100%"
+      height="600"
+    />
+    ```
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+  Test embeds in preview mode to ensure responsive display across devices.
+</Callout>
+
+## API Access for Custom Extensions
+
+Build custom integrations using Paperguide-pay's REST API at `https://api.example.com/v1`.
+
+<ParamField path="document_id" param-type="string" required="true">
+  Unique document identifier.
+</ParamField>
+
+<ParamField header="Authorization" param-type="string" required="true">
+  Bearer `{YOUR_API_KEY}`.
+</ParamField>
+
+Example API request to fetch a document:
+
+<Request tabs="cURL,JavaScript">
+  ```bash
+  curl -X GET https://api.example.com/v1/documents/doc_123abc \
+    -H "Authorization: Bearer YOUR_API_KEY"
+  ```
+  ```javascript
+  const response = await fetch('https://api.example.com/v1/documents/doc_123abc', {
+    headers: { 'Authorization': 'Bearer YOUR_API_KEY' }
+  });
+  const data = await response.json();
+  ```
+</Request>
+
+<Response tabs="200">
+  ```json
+  {
+    "id": "doc_123abc",
+    "title": "Integration Guide",
+    "content": "Embedded content here...",
+    "published": true
+  }
+  ```
+</Response>
+
+<Expandable title="Advanced: Custom Webhook Verification" default-open="false">
+  Verify webhook signatures using HMAC-SHA256.
+
+  ```javascript
+  const crypto = require('crypto');
+  const signature = req.headers['x-paperguide-pay-signature'];
+  const hash = crypto.createHmac('sha256', 'YOUR_WEBHOOK_SECRET')
+                    .update(JSON.stringify(req.body))
+                    .digest('hex');
+  if (hash !== signature) {
+    return res.status(401).send('Unauthorized');
+  }
+  ```
+</Expandable>

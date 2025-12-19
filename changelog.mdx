@@ -1,0 +1,130 @@
+---
+title: Changelog
+description: Track the latest updates and improvements to Paperguide-pay, including recent releases and fixes.
+---
+
+## Recent Updates
+
+Stay informed about the latest enhancements to Paperguide-pay. You receive new features for seamless payment processing, critical bug fixes, and performance improvements with each release. Check the tags to quickly identify breaking changes or new capabilities.
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added support for recurring subscriptions with automatic billing cycles.
+- Introduced webhook endpoints for real-time payment notifications.
+
+## Improvements
+
+- Enhanced dashboard performance by optimizing API response times to `<100ms`.
+- Updated UI components with better accessibility support.
+
+## Bug Fixes
+
+- Fixed intermittent failures in one-time payment processing.
+- Resolved token refresh issues during long sessions.
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Integrated Apple Pay and Google Pay for faster checkouts.
+- Added customizable invoice templates in the dashboard.
+
+## Bug Fixes
+
+- Corrected currency conversion errors for non-USD transactions.
+- Patched security vulnerability in webhook signature validation.
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Launched core payment API with endpoints for charges, refunds, and payouts.
+- Built responsive dashboard at `https://dashboard.example.com` for transaction management.
+
+## Breaking Changes
+
+- Migrated authentication from basic auth to Bearer tokens using `{API_KEY}`.
+
+</Update>
+
+## Upgrade Instructions
+
+Follow these steps to upgrade Paperguide-pay in your application. Test in staging first to avoid disruptions.
+
+<Steps>
+  <Step title="Review Changelog" icon="book-open">
+
+  Identify breaking changes relevant to your integration.
+
+  </Step>
+  <Step title="Update SDK" icon="download">
+    
+````bash
+npm install paperguide-pay@latest
+````
+
+````bash
+pip install paperguide-pay==1.2.0
+````
+
+  </Step>
+  <Step title="Update Configuration" icon="settings">
+
+  Replace old auth headers with new Bearer token format.
+
+  <CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  const paperguide = new PaperguidePay({ apiKey: 'YOUR_API_KEY' });
+  ```
+  ```python
+  from paperguide import PaperguidePay
+  client = PaperguidePay(api_key='YOUR_API_KEY')
+  ```
+  </CodeGroup>
+
+  </Step>
+  <Step title="Test Endpoints" icon="play-circle">
+
+  Verify payments at `https://api.example.com/v1/charges`.
+
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Pin your SDK version in production: `paperguide-pay@^1.2.0`. Monitor [status page](https://status.example.com) for outages.
+</Callout>
+
+## Quick Links
+
+<Columns cols={3}>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Get started with payments in minutes.
+  </Card>
+  <Card title="Authentication" icon="lock" href="/authentication">
+    Secure your API requests.
+  </Card>
+  <Card title="API Reference" icon="code" href="/api-reference">
+    Full endpoint documentation.
+  </Card>
+</Columns>
+
+## Upcoming Changes
+
+Preview features in development to prepare your integration.
+
+<Expandable title="v1.3.0 Preview" default-open="true">
+
+- Multi-currency payouts rolling out next month.
+- New fraud detection rules with ML scoring.
+
+</Expandable>
+
+<Callout kind="info">
+  Join our [Discord](https://discord.gg/example) for beta access and feedback.
+</Callout>
